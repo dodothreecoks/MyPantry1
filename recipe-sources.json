@@ -55,12 +55,12 @@
     "review_required": true
   },
   {
-    "title": "Original Chex\u00ae Party Mix",
+    "title": "Original Chex® Party Mix",
     "source": "All-Time Best",
     "review_required": true
   },
   {
-    "title": "Chili-Lime Chex\u00ae Mix",
+    "title": "Chili-Lime Chex® Mix",
     "source": "All-Time Best",
     "review_required": true
   },
@@ -170,17 +170,17 @@
     "review_required": true
   },
   {
-    "title": "Buffalo Chex\u00ae Mix",
+    "title": "Buffalo Chex® Mix",
     "source": "All-Time Best",
     "review_required": true
   },
   {
-    "title": "Chex\u00ae Muddy Buddies\u00ae",
+    "title": "Chex® Muddy Buddies®",
     "source": "All-Time Best",
     "review_required": true
   },
   {
-    "title": "Gluten Free Snickerdoodle Chex\u00ae Mix",
+    "title": "Gluten Free Snickerdoodle Chex® Mix",
     "source": "All-Time Best",
     "review_required": true
   },
@@ -365,12 +365,12 @@
     "review_required": true
   },
   {
-    "title": "Chocolate Lover\u2019s Dream Cake",
+    "title": "Chocolate Lover’s Dream Cake",
     "source": "All-Time Best",
     "review_required": true
   },
   {
-    "title": "Gluten Free Zucchini- Devil\u2019s Food Snack Cake",
+    "title": "Gluten Free Zucchini- Devil’s Food Snack Cake",
     "source": "All-Time Best",
     "review_required": true
   },
@@ -460,7 +460,7 @@
     "review_required": true
   },
   {
-    "title": "Mary\u2019s Chocolate Chip Cookies",
+    "title": "Mary’s Chocolate Chip Cookies",
     "source": "All-Time Best",
     "review_required": true
   },
@@ -505,7 +505,7 @@
     "review_required": true
   },
   {
-    "title": "S\u2019mores Peanut Butter Bars",
+    "title": "S’mores Peanut Butter Bars",
     "source": "All-Time Best",
     "review_required": true
   },
@@ -540,7 +540,7 @@
     "review_required": true
   },
   {
-    "title": "One-Pot Mushroom Rag\u00f9 with Pasta",
+    "title": "One-Pot Mushroom Ragù with Pasta",
     "source": "Pasta",
     "review_required": true
   },
@@ -615,7 +615,7 @@
     "review_required": true
   },
   {
-    "title": "Sweet Potato and Black Bean Shepherd\u2019s Pie",
+    "title": "Sweet Potato and Black Bean Shepherd’s Pie",
     "source": "Budget Friendly",
     "review_required": true
   },
@@ -685,11 +685,6 @@
     "review_required": true
   },
   {
-    "title": "Cauliflower Cheese Soup",
-    "source": "Soups",
-    "review_required": true
-  },
-  {
     "title": "Tomato & Basil Soup",
     "source": "Soups",
     "review_required": true
@@ -712,6 +707,1446 @@
   {
     "title": "Slow-Cooker Leek and Potato Soup",
     "source": "Soups",
+    "review_required": true
+  },
+  {
+    "title": "Apple Spice Oatmeal",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 5,
+    "review_required": true
+  },
+  {
+    "title": "Any Berry Sauce",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 6,
+    "review_required": true
+  },
+  {
+    "title": "Favorite Pancakes",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 7,
+    "review_required": true
+  },
+  {
+    "title": "Popeye Power Smoothie",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 8,
+    "review_required": true
+  },
+  {
+    "title": "Pumpkin Smoothie in a Cup",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 8,
+    "review_required": true
+  },
+  {
+    "title": "Buttermilk Scones",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 9,
+    "review_required": true
+  },
+  {
+    "title": "Whole Wheat Blueberry Muffins",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 10,
+    "review_required": true
+  },
+  {
+    "title": "Fruity French Toast Casserole",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 11,
+    "review_required": true
+  },
+  {
+    "title": "Banana Oatmeal Cookies",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 12,
+    "review_required": true
+  },
+  {
+    "title": "Yogurt Fruit Dip",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 12,
+    "review_required": true
+  },
+  {
+    "title": "Blueberry Bling",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 13,
+    "review_required": true
+  },
+  {
+    "title": "Breakfast Banana Split",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 14,
+    "review_required": true
+  },
+  {
+    "title": "Fruit Pizza",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 14,
+    "review_required": true
+  },
+  {
+    "title": "Make Buttermilk at Home",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 9,
+    "review_required": true
+  },
+  {
+    "title": "White Chicken Chili",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 17,
+    "review_required": true
+  },
+  {
+    "title": "Vegetable and Beef Skillet Meal",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 18,
+    "review_required": true
+  },
+  {
+    "title": "Southwestern Stuffed Potatoes",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 19,
+    "review_required": true
+  },
+  {
+    "title": "Cooking Dry Beans",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 19,
+    "review_required": true
+  },
+  {
+    "title": "Cowboy Salad",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 20,
+    "review_required": true
+  },
+  {
+    "title": "Chicken Enchilada Soup",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 21,
+    "review_required": true
+  },
+  {
+    "title": "Baked Tortilla Strips",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 21,
+    "review_required": true
+  },
+  {
+    "title": "Quick Tomato Pasta Sauce",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 22,
+    "review_required": true
+  },
+  {
+    "title": "Baked Spaghetti Squash",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 22,
+    "review_required": true
+  },
+  {
+    "title": "Quick Lasagna",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 23,
+    "review_required": true
+  },
+  {
+    "title": "Easy Cheesy Enchiladas",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 24,
+    "review_required": true
+  },
+  {
+    "title": "Chicken, Broccoli & Cheese Skillet",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 25,
+    "review_required": true
+  },
+  {
+    "title": "Skillet Mac and Cheese",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 26,
+    "review_required": true
+  },
+  {
+    "title": "Tomato Pasta Salad",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 27,
+    "review_required": true
+  },
+  {
+    "title": "Cook Corn on the Cob",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 27,
+    "review_required": true
+  },
+  {
+    "title": "Skillet-Braised Chicken",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 28,
+    "review_required": true
+  },
+  {
+    "title": "Baked Tofu",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 28,
+    "review_required": true
+  },
+  {
+    "title": "Baked Cauliflower Tots",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 29,
+    "review_required": true
+  },
+  {
+    "title": "Roasted Asparagus",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 30,
+    "review_required": true
+  },
+  {
+    "title": "Roasted Potato Wedges",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 30,
+    "review_required": true
+  },
+  {
+    "title": "Roasted Brussels Sprouts",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 30,
+    "review_required": true
+  },
+  {
+    "title": "Roasted Carrots",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 30,
+    "review_required": true
+  },
+  {
+    "title": "Roasted Cauliflower or Broccoli",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 30,
+    "review_required": true
+  },
+  {
+    "title": "Stovetop Rice",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 30,
+    "review_required": true
+  },
+  {
+    "title": "Cucumber Water",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 32,
+    "review_required": true
+  },
+  {
+    "title": "Citrus Water",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 32,
+    "review_required": true
+  },
+  {
+    "title": "Herb Water",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 32,
+    "review_required": true
+  },
+  {
+    "title": "Apple Cinnamon Water",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 32,
+    "review_required": true
+  },
+  {
+    "title": "Strawberry Kiwi Water",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 32,
+    "review_required": true
+  },
+  {
+    "title": "Flavored Ice",
+    "source": "Food Hero — My Recipes, Oregon State University Extension Service",
+    "page": 32,
+    "review_required": true
+  },
+  {
+    "title": "Chickpea Shakshuka",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 10,
+    "review_required": true
+  },
+  {
+    "title": "Tomato, Spinach, and Cannellini Bean Pasta",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 11,
+    "review_required": true
+  },
+  {
+    "title": "Pasta Primavera",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 12,
+    "review_required": true
+  },
+  {
+    "title": "Pasta with Chickpeas",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 13,
+    "review_required": true
+  },
+  {
+    "title": "Bean and Barley Soup",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 14,
+    "review_required": true
+  },
+  {
+    "title": "White Bean, Kale, and Tomato Stew",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 15,
+    "review_required": true
+  },
+  {
+    "title": "Spinach and Red Pepper Frittata",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 16,
+    "review_required": true
+  },
+  {
+    "title": "Three-Bean Chili",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 17,
+    "review_required": true
+  },
+  {
+    "title": "Chickpea Stir-Fry",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 18,
+    "review_required": true
+  },
+  {
+    "title": "Southwest Chicken Soup",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 20,
+    "review_required": true
+  },
+  {
+    "title": "Chicken Couscous Paella",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 21,
+    "review_required": true
+  },
+  {
+    "title": "Slow Cooker Chicken Fajitas",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 22,
+    "review_required": true
+  },
+  {
+    "title": "Mediterranean Chicken and Bulgur Skillet",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 23,
+    "review_required": true
+  },
+  {
+    "title": "Lemon Chicken Stir-Fry",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 24,
+    "review_required": true
+  },
+  {
+    "title": "Chicken Tortellini Soup",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 25,
+    "review_required": true
+  },
+  {
+    "title": "Stovetop Chicken Divan",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 26,
+    "review_required": true
+  },
+  {
+    "title": "Braised Chicken and Vegetable Skillet",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 27,
+    "review_required": true
+  },
+  {
+    "title": "Walnut Chili Mac",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 29,
+    "review_required": true
+  },
+  {
+    "title": "Unstuffed Cabbage Rolls",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 30,
+    "review_required": true
+  },
+  {
+    "title": "White Chili",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 31,
+    "review_required": true
+  },
+  {
+    "title": "Slow Cooker Stuffed Peppers",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 32,
+    "review_required": true
+  },
+  {
+    "title": "Oven-Baked Buffalo Chicken Quesadilla",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 33,
+    "review_required": true
+  },
+  {
+    "title": "Chicken Cauliflower Enchilada Skillet",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 34,
+    "review_required": true
+  },
+  {
+    "title": "Ground Turkey Sweet Potato Skillet",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 35,
+    "review_required": true
+  },
+  {
+    "title": "Italian Pasta Skillet",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 36,
+    "review_required": true
+  },
+  {
+    "title": "Hearty Bell Pepper and Turkey Skillet",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 37,
+    "review_required": true
+  },
+  {
+    "title": "Tomato and Sausage Bean Stew",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 38,
+    "review_required": true
+  },
+  {
+    "title": "Pork Egg Roll in a Bowl",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 39,
+    "review_required": true
+  },
+  {
+    "title": "Sweet n’ Sour Pork Roast",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 41,
+    "review_required": true
+  },
+  {
+    "title": "Barbecue Pork Sheet Pan Dinner",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 42,
+    "review_required": true
+  },
+  {
+    "title": "Apple Pork Tenderloin",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 43,
+    "review_required": true
+  },
+  {
+    "title": "Pork and Vegetable Fried Rice",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 44,
+    "review_required": true
+  },
+  {
+    "title": "Pork Tenderloin Kebabs",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 45,
+    "review_required": true
+  },
+  {
+    "title": "Pork and Rice Skillet",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 46,
+    "review_required": true
+  },
+  {
+    "title": "Tropical Tex-Mex Shrimp Fajitas",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 48,
+    "review_required": true
+  },
+  {
+    "title": "Quinoa, Shrimp, and Black Bean Casserole",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 49,
+    "review_required": true
+  },
+  {
+    "title": "Zesty White Fish Tacos",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 50,
+    "review_required": true
+  },
+  {
+    "title": "Rosemary Tuna Salad Sandwiches",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 51,
+    "review_required": true
+  },
+  {
+    "title": "Asian Salmon and Vegetable Packets",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 52,
+    "review_required": true
+  },
+  {
+    "title": "Tuscan Tuna Salad Wrap",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 53,
+    "review_required": true
+  },
+  {
+    "title": "Sheet Pan Tilapia and Vegetable Medley",
+    "source": "VA One-Pot Meals Cookbook",
+    "page": 54,
+    "review_required": true
+  },
+  {
+    "title": "Apricot Chicken Tagine",
+    "source": "VA Cooking Around the World",
+    "page": 11,
+    "review_required": true
+  },
+  {
+    "title": "Roasted Eggplant Spread",
+    "source": "VA Cooking Around the World",
+    "page": 12,
+    "review_required": true
+  },
+  {
+    "title": "Baklava-Inspired Baked Oatmeal",
+    "source": "VA Cooking Around the World",
+    "page": 13,
+    "review_required": true
+  },
+  {
+    "title": "Curried Chicken Salad",
+    "source": "VA Cooking Around the World",
+    "page": 14,
+    "review_required": true
+  },
+  {
+    "title": "Kofta (Turkey Kebabs)",
+    "source": "VA Cooking Around the World",
+    "page": 15,
+    "review_required": true
+  },
+  {
+    "title": "Microwave White Bean and Egg Shakshuka",
+    "source": "VA Cooking Around the World",
+    "page": 16,
+    "review_required": true
+  },
+  {
+    "title": "Black Rice Porridge",
+    "source": "VA Cooking Around the World",
+    "page": 18,
+    "review_required": true
+  },
+  {
+    "title": "Chicken Chow Mein",
+    "source": "VA Cooking Around the World",
+    "page": 19,
+    "review_required": true
+  },
+  {
+    "title": "Garlic Edamame",
+    "source": "VA Cooking Around the World",
+    "page": 20,
+    "review_required": true
+  },
+  {
+    "title": "Hot-and-Sour Soup",
+    "source": "VA Cooking Around the World",
+    "page": 21,
+    "review_required": true
+  },
+  {
+    "title": "Kimchi",
+    "source": "VA Cooking Around the World",
+    "page": 22,
+    "review_required": true
+  },
+  {
+    "title": "Vegetable Pad Thai",
+    "source": "VA Cooking Around the World",
+    "page": 23,
+    "review_required": true
+  },
+  {
+    "title": "Coconut Red Lentil Dahl",
+    "source": "VA Cooking Around the World",
+    "page": 25,
+    "review_required": true
+  },
+  {
+    "title": "Crispy Chickpea Falafel",
+    "source": "VA Cooking Around the World",
+    "page": 26,
+    "review_required": true
+  },
+  {
+    "title": "Jeweled Brown Rice",
+    "source": "VA Cooking Around the World",
+    "page": 27,
+    "review_required": true
+  },
+  {
+    "title": "Sweet Potato-Lentil Samosas",
+    "source": "VA Cooking Around the World",
+    "page": 28,
+    "review_required": true
+  },
+  {
+    "title": "Oven-Roasted Chickpeas",
+    "source": "VA Cooking Around the World",
+    "page": 29,
+    "review_required": true
+  },
+  {
+    "title": "Mango-Vanilla Lassi",
+    "source": "VA Cooking Around the World",
+    "page": 30,
+    "review_required": true
+  },
+  {
+    "title": "Black Bean Baleadas",
+    "source": "VA Cooking Around the World",
+    "page": 32,
+    "review_required": true
+  },
+  {
+    "title": "Chipotle Black Bean-Vegetable Soup",
+    "source": "VA Cooking Around the World",
+    "page": 33,
+    "review_required": true
+  },
+  {
+    "title": "Spiced Hot Cacao",
+    "source": "VA Cooking Around the World",
+    "page": 34,
+    "review_required": true
+  },
+  {
+    "title": "Jerk Spice Rub",
+    "source": "VA Cooking Around the World",
+    "page": 35,
+    "review_required": true
+  },
+  {
+    "title": "Turkey Tacos Picadillo",
+    "source": "VA Cooking Around the World",
+    "page": 36,
+    "review_required": true
+  },
+  {
+    "title": "Virgin Piña Colada",
+    "source": "VA Cooking Around the World",
+    "page": 37,
+    "review_required": true
+  },
+  {
+    "title": "Calabacitas con Elote",
+    "source": "VA Cooking Around the World",
+    "page": 39,
+    "review_required": true
+  },
+  {
+    "title": "Eggs Benedict",
+    "source": "VA Cooking Around the World",
+    "page": 40,
+    "review_required": true
+  },
+  {
+    "title": "Basic Guacamole",
+    "source": "VA Cooking Around the World",
+    "page": 41,
+    "review_required": true
+  },
+  {
+    "title": "Haupia (Coconut Pudding) with Mango",
+    "source": "VA Cooking Around the World",
+    "page": 42,
+    "review_required": true
+  },
+  {
+    "title": "Turkey Sausage Jambalaya",
+    "source": "VA Cooking Around the World",
+    "page": 43,
+    "review_required": true
+  },
+  {
+    "title": "Maple-Glazed Roasted Salmon",
+    "source": "VA Cooking Around the World",
+    "page": 44,
+    "review_required": true
+  },
+  {
+    "title": "Yellow Split Pea Soup",
+    "source": "VA Cooking Around the World",
+    "page": 45,
+    "review_required": true
+  },
+  {
+    "title": "Baked Arepas",
+    "source": "VA Cooking Around the World",
+    "page": 47,
+    "review_required": true
+  },
+  {
+    "title": "Plantain Tostones with Mojo Sauce",
+    "source": "VA Cooking Around the World",
+    "page": 48,
+    "review_required": true
+  },
+  {
+    "title": "Roasted Pork Tenderloin with Chimichurri",
+    "source": "VA Cooking Around the World",
+    "page": 49,
+    "review_required": true
+  },
+  {
+    "title": "Baked Heart of Palm Empanadas",
+    "source": "VA Cooking Around the World",
+    "page": 50,
+    "review_required": true
+  },
+  {
+    "title": "White Fish with Cucumber-Caper Sauce",
+    "source": "VA Cooking Around the World",
+    "page": 52,
+    "review_required": true
+  },
+  {
+    "title": "Lemon Curd Pavlova",
+    "source": "VA Cooking Around the World",
+    "page": 53,
+    "review_required": true
+  },
+  {
+    "title": "Creamy Pumpkin Soup",
+    "source": "VA Cooking Around the World",
+    "page": 54,
+    "review_required": true
+  },
+  {
+    "title": "Savory Meat Pie",
+    "source": "VA Cooking Around the World",
+    "page": 55,
+    "review_required": true
+  },
+  {
+    "title": "Roasted Beet Borscht",
+    "source": "VA Cooking Around the World",
+    "page": 57,
+    "review_required": true
+  },
+  {
+    "title": "Marinated Cucumber Salad",
+    "source": "VA Cooking Around the World",
+    "page": 58,
+    "review_required": true
+  },
+  {
+    "title": "Slow Cooker Poached Eggs and Salmon",
+    "source": "VA Cooking Around the World",
+    "page": 59,
+    "review_required": true
+  },
+  {
+    "title": "Sweet Potato Latkes (Potato Fritters)",
+    "source": "VA Cooking Around the World",
+    "page": 60,
+    "review_required": true
+  },
+  {
+    "title": "Piernik-Spiced Zucchini Bread",
+    "source": "VA Cooking Around the World",
+    "page": 61,
+    "review_required": true
+  },
+  {
+    "title": "Sweet-and-Tangy Braised Red Cabbage",
+    "source": "VA Cooking Around the World",
+    "page": 64,
+    "review_required": true
+  },
+  {
+    "title": "Classic Crepes",
+    "source": "VA Cooking Around the World",
+    "page": 65,
+    "review_required": true
+  },
+  {
+    "title": "Skillet Shepherd’s Pie (Cottage Pie)",
+    "source": "VA Cooking Around the World",
+    "page": 66,
+    "review_required": true
+  },
+  {
+    "title": "Honey-Glazed Baked Pears",
+    "source": "VA Cooking Around the World",
+    "page": 67,
+    "review_required": true
+  },
+  {
+    "title": "Lemon Baked Fish and Chips",
+    "source": "VA Cooking Around the World",
+    "page": 68,
+    "review_required": true
+  },
+  {
+    "title": "Spätzle (German Dumplings)",
+    "source": "VA Cooking Around the World",
+    "page": 69,
+    "review_required": true
+  },
+  {
+    "title": "Baked Eggplant Parmesan",
+    "source": "VA Cooking Around the World",
+    "page": 72,
+    "review_required": true
+  },
+  {
+    "title": "Lamb-Vegetable Kabobs with Tzatziki",
+    "source": "VA Cooking Around the World",
+    "page": 73,
+    "review_required": true
+  },
+  {
+    "title": "Vegetable-Loaded Potato Salad",
+    "source": "VA Cooking Around the World",
+    "page": 74,
+    "review_required": true
+  },
+  {
+    "title": "Summer Vegetable Ratatouille",
+    "source": "VA Cooking Around the World",
+    "page": 75,
+    "review_required": true
+  },
+  {
+    "title": "Plant-Based Tiramisu",
+    "source": "VA Cooking Around the World",
+    "page": 76,
+    "review_required": true
+  },
+  {
+    "title": "Sausage and Pinto Bean Soup",
+    "source": "LifeSource Winter Soups & Stews 2022",
+    "page": 3,
+    "review_required": true
+  },
+  {
+    "title": "Creamy Mushroom and Wild Rice Soup",
+    "source": "LifeSource Winter Soups & Stews 2022",
+    "page": 4,
+    "review_required": true
+  },
+  {
+    "title": "Ham and Cannellini Bean Soup",
+    "source": "LifeSource Winter Soups & Stews 2022",
+    "page": 5,
+    "review_required": true
+  },
+  {
+    "title": "13 Bean Vegetable Soup",
+    "source": "LifeSource Winter Soups & Stews 2022",
+    "page": 6,
+    "review_required": true
+  },
+  {
+    "title": "Chicken and Gnocchi Soup",
+    "source": "LifeSource Winter Soups & Stews 2022",
+    "page": 7,
+    "review_required": true
+  },
+  {
+    "title": "Vegan French Onion Soup",
+    "source": "LifeSource Winter Soups & Stews 2022",
+    "page": 8,
+    "review_required": true
+  },
+  {
+    "title": "Split Pea Soup with Ham Hocks",
+    "source": "LifeSource Winter Soups & Stews 2022",
+    "page": 9,
+    "review_required": true
+  },
+  {
+    "title": "Potato Leek Soup",
+    "source": "LifeSource Winter Soups & Stews 2022",
+    "page": 10,
+    "review_required": true
+  },
+  {
+    "title": "Creamy Chicken Chowder",
+    "source": "LifeSource Winter Soups & Stews 2022",
+    "page": 11,
+    "review_required": true
+  },
+  {
+    "title": "Easy Pozole Verde",
+    "source": "LifeSource Winter Soups & Stews 2022",
+    "page": 12,
+    "review_required": true
+  },
+  {
+    "title": "Salmon Chowder",
+    "source": "LifeSource Winter Soups & Stews 2022",
+    "page": 13,
+    "review_required": true
+  },
+  {
+    "title": "Winter Beef and Stout Stew",
+    "source": "LifeSource Winter Soups & Stews 2022",
+    "page": 14,
+    "review_required": true
+  },
+  {
+    "title": "Lamb Stew with Lentils",
+    "source": "LifeSource Winter Soups & Stews 2022",
+    "page": 15,
+    "review_required": true
+  },
+  {
+    "title": "Vegan Chili",
+    "source": "LifeSource Winter Soups & Stews 2022",
+    "page": 16,
+    "review_required": true
+  },
+  {
+    "title": "Chocolate Banana Breakfast Shake",
+    "source": "Utah State University Student Cook Book",
+    "page": 13,
+    "review_required": true
+  },
+  {
+    "title": "Vanilla-Peach Smoothie",
+    "source": "Utah State University Student Cook Book",
+    "page": 14,
+    "review_required": true
+  },
+  {
+    "title": "Multi-Fruit Smoothie",
+    "source": "Utah State University Student Cook Book",
+    "page": 14,
+    "review_required": true
+  },
+  {
+    "title": "Green Monster Smoothie",
+    "source": "Utah State University Student Cook Book",
+    "page": 15,
+    "review_required": true
+  },
+  {
+    "title": "Overnight Oats",
+    "source": "Utah State University Student Cook Book",
+    "page": 15,
+    "review_required": true
+  },
+  {
+    "title": "Peanut Butter Overnight Oats",
+    "source": "Utah State University Student Cook Book",
+    "page": 16,
+    "review_required": true
+  },
+  {
+    "title": "Instant Oatmeal Packets",
+    "source": "Utah State University Student Cook Book",
+    "page": 16,
+    "review_required": true
+  },
+  {
+    "title": "Frozen Breakfast Burritos",
+    "source": "Utah State University Student Cook Book",
+    "page": 17,
+    "review_required": true
+  },
+  {
+    "title": "Boiled Eggs",
+    "source": "Utah State University Student Cook Book",
+    "page": 18,
+    "review_required": true
+  },
+  {
+    "title": "Pancakes",
+    "source": "Utah State University Student Cook Book",
+    "page": 18,
+    "review_required": true
+  },
+  {
+    "title": "Basic Muffins",
+    "source": "Utah State University Student Cook Book",
+    "page": 18,
+    "review_required": true
+  },
+  {
+    "title": "Waffles",
+    "source": "Utah State University Student Cook Book",
+    "page": 19,
+    "review_required": true
+  },
+  {
+    "title": "Margherita Pizza Quesadillas",
+    "source": "Utah State University Student Cook Book",
+    "page": 21,
+    "review_required": true
+  },
+  {
+    "title": "Fajita Style Quesadillas",
+    "source": "Utah State University Student Cook Book",
+    "page": 21,
+    "review_required": true
+  },
+  {
+    "title": "Homemade Crunchwrap Supreme",
+    "source": "Utah State University Student Cook Book",
+    "page": 22,
+    "review_required": true
+  },
+  {
+    "title": "Nut Butter and Banana Open Sandwich",
+    "source": "Utah State University Student Cook Book",
+    "page": 23,
+    "review_required": true
+  },
+  {
+    "title": "Basic Egg Salad Sandwich",
+    "source": "Utah State University Student Cook Book",
+    "page": 23,
+    "review_required": true
+  },
+  {
+    "title": "Basic Tuna Sandwich",
+    "source": "Utah State University Student Cook Book",
+    "page": 24,
+    "review_required": true
+  },
+  {
+    "title": "Basic Spicy Tuna Melt",
+    "source": "Utah State University Student Cook Book",
+    "page": 24,
+    "review_required": true
+  },
+  {
+    "title": "Quick Ramen Bowl",
+    "source": "Utah State University Student Cook Book",
+    "page": 26,
+    "review_required": true
+  },
+  {
+    "title": "Cabbage Chicken Ramen Salad",
+    "source": "Utah State University Student Cook Book",
+    "page": 27,
+    "review_required": true
+  },
+  {
+    "title": "Cucumber Sandwiches (makes 4)",
+    "source": "Utah State University Student Cook Book",
+    "page": 29,
+    "review_required": true
+  },
+  {
+    "title": "Caprese Wraps with Chicken",
+    "source": "Utah State University Student Cook Book",
+    "page": 30,
+    "review_required": true
+  },
+  {
+    "title": "Curried Chicken Salad Meal Prep",
+    "source": "Utah State University Student Cook Book",
+    "page": 36,
+    "review_required": true
+  },
+  {
+    "title": "Hummus",
+    "source": "Utah State University Student Cook Book",
+    "page": 38,
+    "review_required": true
+  },
+  {
+    "title": "Energy Bites",
+    "source": "Utah State University Student Cook Book",
+    "page": 39,
+    "review_required": true
+  },
+  {
+    "title": "Walnut Trail Mix",
+    "source": "Utah State University Student Cook Book",
+    "page": 40,
+    "review_required": true
+  },
+  {
+    "title": "Coconut Curry Nuts",
+    "source": "Utah State University Student Cook Book",
+    "page": 40,
+    "review_required": true
+  },
+  {
+    "title": "Spiced Pumpkin Seeds",
+    "source": "Utah State University Student Cook Book",
+    "page": 41,
+    "review_required": true
+  },
+  {
+    "title": "Peanut Butter and Honey Popcorn",
+    "source": "Utah State University Student Cook Book",
+    "page": 41,
+    "review_required": true
+  },
+  {
+    "title": "Homemade Granola",
+    "source": "Utah State University Student Cook Book",
+    "page": 42,
+    "review_required": true
+  },
+  {
+    "title": "Peanut Butter Granola Bars",
+    "source": "Utah State University Student Cook Book",
+    "page": 43,
+    "review_required": true
+  },
+  {
+    "title": "One-pan Mexican Quinoa",
+    "source": "Utah State University Student Cook Book",
+    "page": 45,
+    "review_required": true
+  },
+  {
+    "title": "Swift Stir-Fry",
+    "source": "Utah State University Student Cook Book",
+    "page": 45,
+    "review_required": true
+  },
+  {
+    "title": "Broccoli Chickpea Stir-Fry",
+    "source": "Utah State University Student Cook Book",
+    "page": 46,
+    "review_required": true
+  },
+  {
+    "title": "Baked Potatoes",
+    "source": "Utah State University Student Cook Book",
+    "page": 46,
+    "review_required": true
+  },
+  {
+    "title": "Ham and Cheese Oven Sandwiches",
+    "source": "Utah State University Student Cook Book",
+    "page": 47,
+    "review_required": true
+  },
+  {
+    "title": "Tuna Casserole",
+    "source": "Utah State University Student Cook Book",
+    "page": 47,
+    "review_required": true
+  },
+  {
+    "title": "Skinny Alfredo Sauce",
+    "source": "Utah State University Student Cook Book",
+    "page": 48,
+    "review_required": true
+  },
+  {
+    "title": "Pesto Tortellini",
+    "source": "Utah State University Student Cook Book",
+    "page": 49,
+    "review_required": true
+  },
+  {
+    "title": "Lentil Tacos",
+    "source": "Utah State University Student Cook Book",
+    "page": 51,
+    "review_required": true
+  },
+  {
+    "title": "White Bean Chicken Chili",
+    "source": "Utah State University Student Cook Book",
+    "page": 53,
+    "review_required": true
+  },
+  {
+    "title": "Lime Chicken Tacos",
+    "source": "Utah State University Student Cook Book",
+    "page": 55,
+    "review_required": true
+  },
+  {
+    "title": "Easy and Perfect Pulled Pork",
+    "source": "Utah State University Student Cook Book",
+    "page": 55,
+    "review_required": true
+  },
+  {
+    "title": "Tikka Masala",
+    "source": "Utah State University Student Cook Book",
+    "page": 56,
+    "review_required": true
+  },
+  {
+    "title": "Café Rio Style Sweet Pork",
+    "source": "Utah State University Student Cook Book",
+    "page": 57,
+    "review_required": true
+  },
+  {
+    "title": "Chicken Casserole",
+    "source": "Utah State University Student Cook Book",
+    "page": 58,
+    "review_required": true
+  },
+  {
+    "title": "Strawberry Quinoa Salad",
+    "source": "Utah State University Student Cook Book",
+    "page": 62,
+    "review_required": true
+  },
+  {
+    "title": "Massaged Kale Salad",
+    "source": "Utah State University Student Cook Book",
+    "page": 62,
+    "review_required": true
+  },
+  {
+    "title": "Spicy Black Bean Salad",
+    "source": "Utah State University Student Cook Book",
+    "page": 63,
+    "review_required": true
+  },
+  {
+    "title": "Fruit Salad",
+    "source": "Utah State University Student Cook Book",
+    "page": 66,
+    "review_required": true
+  },
+  {
+    "title": "Tuna and White Bean “Waldorf Salad”",
+    "source": "Utah State University Student Cook Book",
+    "page": 66,
+    "review_required": true
+  },
+  {
+    "title": "Couscous Salad with Chicken and Chopped Vegetables",
+    "source": "Utah State University Student Cook Book",
+    "page": 67,
+    "review_required": true
+  },
+  {
+    "title": "Tortilla Soup",
+    "source": "Utah State University Student Cook Book",
+    "page": 69,
+    "review_required": true
+  },
+  {
+    "title": "Broccoli and Aged Cheddar Soup",
+    "source": "Utah State University Student Cook Book",
+    "page": 70,
+    "review_required": true
+  },
+  {
+    "title": "Creamy Chicken and Wild Rice Soup",
+    "source": "Utah State University Student Cook Book",
+    "page": 71,
+    "review_required": true
+  },
+  {
+    "title": "Curried Red Lentil and Quinoa Soup",
+    "source": "Utah State University Student Cook Book",
+    "page": 72,
+    "review_required": true
+  },
+  {
+    "title": "Vegetable Barley Soup",
+    "source": "Utah State University Student Cook Book",
+    "page": 73,
+    "review_required": true
+  },
+  {
+    "title": "Slow Cooker Tomato Basil Soup",
+    "source": "Utah State University Student Cook Book",
+    "page": 74,
+    "review_required": true
+  },
+  {
+    "title": "Curried Tomato Soup",
+    "source": "Utah State University Student Cook Book",
+    "page": 75,
+    "review_required": true
+  },
+  {
+    "title": "Mexican Rice",
+    "source": "Utah State University Student Cook Book",
+    "page": 77,
+    "review_required": true
+  },
+  {
+    "title": "Lime Rice (Café Rio Style)",
+    "source": "Utah State University Student Cook Book",
+    "page": 77,
+    "review_required": true
+  },
+  {
+    "title": "Spicy Tomato Basil Quinoa",
+    "source": "Utah State University Student Cook Book",
+    "page": 78,
+    "review_required": true
+  },
+  {
+    "title": "New Potatoes",
+    "source": "Utah State University Student Cook Book",
+    "page": 78,
+    "review_required": true
+  },
+  {
+    "title": "Oven Baked Sweet Potato Fries",
+    "source": "Utah State University Student Cook Book",
+    "page": 80,
+    "review_required": true
+  },
+  {
+    "title": "Easy Breadsticks",
+    "source": "Utah State University Student Cook Book",
+    "page": 81,
+    "review_required": true
+  },
+  {
+    "title": "Lion House Dinner Rolls",
+    "source": "Utah State University Student Cook Book",
+    "page": 82,
+    "review_required": true
+  },
+  {
+    "title": "Cashew Chicken",
+    "source": "Utah State University Student Cook Book",
+    "page": 84,
+    "review_required": true
+  },
+  {
+    "title": "Black Bean Quinoa Burgers",
+    "source": "Utah State University Student Cook Book",
+    "page": 85,
+    "review_required": true
+  },
+  {
+    "title": "Baked Chimichangas",
+    "source": "Utah State University Student Cook Book",
+    "page": 86,
+    "review_required": true
+  },
+  {
+    "title": "Lime Herb Chicken",
+    "source": "Utah State University Student Cook Book",
+    "page": 87,
+    "review_required": true
+  },
+  {
+    "title": "Manicotti",
+    "source": "Utah State University Student Cook Book",
+    "page": 87,
+    "review_required": true
+  },
+  {
+    "title": "Cheesy Tortellini Spinach Bake",
+    "source": "Utah State University Student Cook Book",
+    "page": 88,
+    "review_required": true
+  },
+  {
+    "title": "Freezer Black Bean Quinoa Burritos",
+    "source": "Utah State University Student Cook Book",
+    "page": 89,
+    "review_required": true
+  },
+  {
+    "title": "Mexican Quinoa Casserole",
+    "source": "Utah State University Student Cook Book",
+    "page": 90,
+    "review_required": true
+  },
+  {
+    "title": "Lasagna",
+    "source": "Utah State University Student Cook Book",
+    "page": 91,
+    "review_required": true
+  },
+  {
+    "title": "Tagine",
+    "source": "Utah State University Student Cook Book",
+    "page": 92,
+    "review_required": true
+  },
+  {
+    "title": "Pineapple Chicken Tenders",
+    "source": "Utah State University Student Cook Book",
+    "page": 93,
+    "review_required": true
+  },
+  {
+    "title": "Easy Pizza Dough",
+    "source": "Utah State University Student Cook Book",
+    "page": 94,
+    "review_required": true
+  },
+  {
+    "title": "Jambalaya",
+    "source": "Utah State University Student Cook Book",
+    "page": 95,
+    "review_required": true
+  },
+  {
+    "title": "Fruit Crumble",
+    "source": "Utah State University Student Cook Book",
+    "page": 97,
+    "review_required": true
+  },
+  {
+    "title": "Healthy Rice Pudding",
+    "source": "Utah State University Student Cook Book",
+    "page": 98,
+    "review_required": true
+  },
+  {
+    "title": "Baked Apples",
+    "source": "Utah State University Student Cook Book",
+    "page": 98,
+    "review_required": true
+  },
+  {
+    "title": "Heart Healthy Cookies",
+    "source": "Utah State University Student Cook Book",
+    "page": 99,
+    "review_required": true
+  },
+  {
+    "title": "Cinnamon Oranges",
+    "source": "Utah State University Student Cook Book",
+    "page": 99,
+    "review_required": true
+  },
+  {
+    "title": "Pineapple Orange Frozen Yogurt",
+    "source": "Utah State University Student Cook Book",
+    "page": 100,
     "review_required": true
   }
 ]
