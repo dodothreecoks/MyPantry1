@@ -26,3 +26,5 @@ Version 0.22: gold price-tag category labels on library, home and existing recip
 0.24: Separate Appetizers, Dips, Pasta and Noodles; rice-based stroganoff moved to Main Dishes.
 
 0.48: Firebase email/password and Google popup sign-in, password reset, per-user cloud document /users/{uid}, guest migration by confirmation, local account cache and revision-checked writes. Upload all files including cloud.js. Keep Spark plan and published owner-only rules. Sync now refreshes a clean account from server; conflicts pause writes, not automatically merged. Guest mode remains usable offline after initial cache installation; Firebase SDK availability and cached authentication determine whether account mode works offline. Google popup may be blocked in installed iOS PWA; try Safari. Live Firebase and iPhone testing required. Do not clear old app data before confirming cloud save.
+
+0.49: Dedicated account screen on launch; Continue as guest opens the main app. My account is in the navigation menu. Successful online account loading opens the main app.
