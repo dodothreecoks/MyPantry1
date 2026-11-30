@@ -1,0 +1,10 @@
+MY PANTRY 1.10 — SUPER ADMIN
+1. Sign in to My Pantry with Google using dodothreecoks@gmail.com. The workflow requires an existing, verified, enabled Firebase user; it does not create passwords.
+2. Replace index.html, cloud.js, sw.js in the GitHub repository root.
+3. Upload grant-super-admin.yml to .github/workflows/ (not the root). The existing FIREBASE_SERVICE_ACCOUNT GitHub Actions secret must have Firebase Authentication user-update permission. Never upload a service account JSON key.
+4. In Firebase Console > Firestore Database > Rules, compare the existing rules against firestore.rules and publish the provided rules if they match the previous rules except the new superAdmin block. Preserve any other live rule changes. The admin override grants unrestricted Firestore document read/write to the verified owner with the server-issued claim. Other users keep their old rules.
+5. GitHub > Actions > Grant My Pantry Super Admin > Run workflow (default branch). Check success. If the user is missing/unverified, complete step 1. If permission denied, the service account needs Firebase Authentication Admin permissions, granted by a project owner.
+6. Sign out/in to My Pantry (sync first) and check My account shows Super Admin.
+Scope: Firestore data access only; not Google Cloud IAM, Firebase project ownership, GitHub admin or a built-in user management dashboard. No admin claim is assigned until the workflow actually succeeds. To revoke, use trusted Admin SDK to remove superAdmin from existing claims and revoke refresh tokens; remove the rules override for immediate global cutoff. Existing ID tokens can remain valid until expiration.
+
+Test notification controls are hidden by default and displayed only for a verified account with a trusted admin claim (admin=true or the owner superAdmin=true). The handler checks the claim again. These are local device notifications, not a protected remote API; client-side code cannot prevent a device owner from creating their own local notifications. Normal scheduled reminders are unchanged.
