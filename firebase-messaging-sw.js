@@ -1,0 +1,5 @@
+// FCM uses a dedicated scope, leaving the offline app worker unchanged.
+self.addEventListener('notificationclick',event=>{if(event.notification.data?.mypantry!==true)return;event.stopImmediatePropagation();event.notification.close();const url=new URL('./',self.location.href).href;event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(clients=>{const client=clients.find(c=>c.url.startsWith(url));return client?client.focus():self.clients.openWindow(url);}));});
+importScripts('https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js','https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging-compat.js');
+firebase.initializeApp({apiKey:'AIzaSyDaZsx1dRehL_xbCdps74nSzqUOoIiUQlY',authDomain:'mypantry-fa1d0.firebaseapp.com',projectId:'mypantry-fa1d0',messagingSenderId:'824288316893',appId:'1:824288316893:web:5aa9a50c9fbeaaaebc7a34'});
+firebase.messaging().onBackgroundMessage(payload=>{if(payload.notification)return;return self.registration.showNotification(payload.data?.title||'MyPantry',{body:payload.data?.body||'You have a new notification.',icon:'./icon-192.png',data:{mypantry:true}});});
