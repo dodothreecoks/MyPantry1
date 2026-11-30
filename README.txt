@@ -34,3 +34,5 @@ Version 0.50: isolated account screen with visible version marker. Update index.
 0.51: Content-sized pages, reduced account top spacing, reset scroll on tab/account navigation and reduced automatic search scrolling. Update index.html, sw.js and README.txt; cloud.js unchanged.
 
 0.52: Push permission, FCM device registration, test token, foreground banner and background push worker. Upload index.html, sw.js, notifications.js, firebase-messaging-sw.js and README.txt. Open installed iOS Home Screen app online, Settings > Enable Notifications, copy test token into Firebase Messaging test device. No scheduled sender or expiration alerts yet; no tokens uploaded to Firestore. Device registration and delivery need live testing. Disable removes FCM token; OS permission is managed separately.
+
+0.54: Complete stability package. Versioned app-shell cache; notification registration restoration after enabling in this version; worker activation timeout; cached account access on cloud failure; safe revision conflicts remain unresolved manually. Upload all ten files together. Scheduled notifications still require a sender. Live browser and Firebase tests pending.
