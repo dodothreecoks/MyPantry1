@@ -1,5 +1,5 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,GoogleAuthProvider,signInWithPopup,signOut} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import {getAuth,onAuthStateChanged,onIdTokenChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,GoogleAuthProvider,signInWithPopup,signOut} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {getFirestore,doc,getDocFromServer,runTransaction} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 const app=initializeApp({apiKey:'AIzaSyDaZsx1dRehL_xbCdps74nSzqUOoIiUQlY',authDomain:'mypantry-fa1d0.firebaseapp.com',projectId:'mypantry-fa1d0',storageBucket:'mypantry-fa1d0.firebasestorage.app',messagingSenderId:'824288316893',appId:'1:824288316893:web:5aa9a50c9fbeaaaebc7a34'});
 const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);let uid=null,ready=false,busy=false,timer,rev=0,pending=false,epoch=0;
@@ -7,7 +7,14 @@ const key=u=>'mypantry-account-'+u;
 function read(u){try{return JSON.parse(localStorage.getItem(key(u))||'null')}catch{return null}}
 function persist(){localStorage.setItem(key(uid),JSON.stringify({data:window.pantryState(),rev,pending}))}
 function status(t){$('cloudStatus').textContent=t}
-function show(){ $('accountGuest').hidden=!!uid; $('accountUser').hidden=!uid; $('accountEmail').textContent=auth.currentUser?.email||''; $('accountTitle').textContent=uid?'My account':'Welcome to My Pantry'; $('accountContinue').textContent=uid?'Continue to My Pantry':'Continue as guest'; }
+let reminderAdmin=false, roleEpoch=0;
+function isReminderAdmin(t){const c=t.claims;return c.email_verified===true && (c.admin===true || (c.superAdmin===true && c.email==='dodothreecoks@gmail.com'));}
+window.canTestMealReminders=()=>reminderAdmin && !!auth.currentUser;
+window.refreshAdminTools=()=>{const el=$('adminReminderTools');if(el)el.style.display=window.canTestMealReminders()?'':'none';};
+async function refreshRole(user,force=false){const e=++roleEpoch;reminderAdmin=false;window.refreshAdminTools();if(!user)return false;try{const t=await user.getIdTokenResult(force);if(e===roleEpoch && auth.currentUser===user){reminderAdmin=isReminderAdmin(t);window.refreshAdminTools();return reminderAdmin;}}catch{}return false;}
+window.verifyReminderAdmin=()=>refreshRole(auth.currentUser,false);
+onIdTokenChanged(auth,user=>refreshRole(user));
+function show(){ $('accountGuest').hidden=!!uid; $('accountUser').hidden=!uid; $('accountEmail').textContent=auth.currentUser?.email||''; const user=auth.currentUser; if(user) user.getIdTokenResult().then(t=>{if(auth.currentUser===user && t.claims.superAdmin===true && t.claims.email_verified===true && t.claims.email==='dodothreecoks@gmail.com') $('accountEmail').textContent=user.email+' · Super Admin';}).catch(()=>{}); $('accountTitle').textContent=uid?'My account':'Welcome to My Pantry'; $('accountContinue').textContent=uid?'Continue to My Pantry':'Continue as guest'; }
 let authInitialized=false;
 function activate(data){window.pantryLoad(data,uid?key(uid):'mypantry-v1')}
 async function flush(){if(!uid||!ready||busy||!pending)return;const u=uid,e=epoch,base=rev,data=window.pantryState(),snapshot=JSON.stringify(data);busy=true;try{await runTransaction(db,async tx=>{const ref=doc(db,'users',u),d=await tx.get(ref);if((d.data()?.revision||0)!==base)throw Error('Cloud copy changed on another device. Local changes retained; export a backup before resolving.');tx.set(ref,{data,revision:base+1,mealInventory:data.items.map(i=>({name:i.name,key:window.pantryIngredientKey(i.name),date:i.date||"",qty:i.qty}))},{mergeFields:["data","revision","mealInventory"]});});if(e!==epoch)return;rev=base+1;pending=JSON.stringify(window.pantryState())!==snapshot;persist();status(pending?'Changes waiting to sync':'Saved to cloud');}catch(err){if(e===epoch)status('Not synced: '+err.message)}finally{busy=false;if(pending&&ready&&(e!==epoch||rev!==base))timer=setTimeout(flush,300)}}
