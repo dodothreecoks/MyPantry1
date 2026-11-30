@@ -30,3 +30,5 @@ Version 0.22: gold price-tag category labels on library, home and existing recip
 0.49: Dedicated account screen on launch; Continue as guest opens the main app. My account is in the navigation menu. Successful online account loading opens the main app.
 
 Version 0.50: isolated account screen with visible version marker. Update index.html, cloud.js and sw.js together.
+
+0.51: Content-sized pages, reduced account top spacing, reset scroll on tab/account navigation and reduced automatic search scrolling. Update index.html, sw.js and README.txt; cloud.js unchanged.
