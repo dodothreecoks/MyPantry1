@@ -1,4 +1,4 @@
-const C='mypantry-v67-food-only-382';
+const C='mypantry-v68-clean-receipts-382';
 const A=['./index.html','./cloud.js?v=55','./notifications.js?v=56','./manifest.webmanifest','./icon-192.png','./icon-512.png','./recipe-sources.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mypantry-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
