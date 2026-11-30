@@ -1,0 +1,5 @@
+My Pantry 0.99 — Shared favorites
+1. In Firebase Console > Firestore Database > Rules, compare current rules with firestore.rules. The supplied rules retain the existing /users/{uid} owner-only rule. If you added other rules, merge rather than overwrite them. Publish.
+2. Upload index.html, sw.js and shared.js to the GitHub repository root. Do not upload SETUP.txt or firestore.rules to the website.
+3. Sign in on two separate accounts. Create a collection, copy the invite link, join on the second account, add and remove a recipe. Check private pantry data remains inaccessible. Test revoking invite and removing a member.
+Shared collections require online access. Only existing catalog recipes can be shared; generated ideas remain personal. Member names are display names or generic labels. Owners can rotate invite and remove members; collection deletion and ownership transfer are not implemented. Firebase rules and live multi-account behavior have not been emulator-tested.
