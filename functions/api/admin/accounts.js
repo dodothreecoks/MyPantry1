@@ -12,9 +12,15 @@ function base64url(bytes) {
   return btoa(String.fromCharCode(...bytes)).replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
 }
 
-async function accessToken(secret) {
+async function accessToken(secret, mark) {
+  mark('credential-missing');
+  if (typeof secret !== 'string' || !secret.trim()) throw Error('Secret unavailable');
+  mark('credential-json');
   const account = JSON.parse(secret);
+  mark('credential-project');
   if (account.project_id !== project) throw Error('Project mismatch');
+  mark('credential-key');
+  if (typeof account.private_key !== 'string' || typeof account.client_email !== 'string' || !account.client_email) throw Error('Credential fields missing');
   const pem = account.private_key.replace(/-----[^-]+-----|\s/g, '');
   const key = await crypto.subtle.importKey('pkcs8', Uint8Array.from(atob(pem), c => c.charCodeAt(0)),
     {name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256'}, false, ['sign']);
@@ -24,6 +30,7 @@ async function accessToken(secret) {
   const encoder = new TextEncoder();
   const unsigned = [{alg: 'RS256', typ: 'JWT'}, claims].map(v => base64url(encoder.encode(JSON.stringify(v)))).join('.');
   const signature = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, encoder.encode(unsigned));
+  mark('credential-oauth');
   const response = await fetch(oauth, {method: 'POST', body: new URLSearchParams({
     grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: unsigned + '.' + base64url(new Uint8Array(signature))
   })});
@@ -53,7 +60,7 @@ export async function onRequestGet({request, env}) {
         claims.sub !== user.localId || claims.firebase?.tenant || user.disabled || !user.emailVerified ||
         claims.email_verified !== true || !hasRole(claims, user.email)) return reply(403, {error: 'Administrator access required.'});
     stage = 'server credential configuration';
-    const headers = {...jsonHeaders, Authorization: 'Bearer ' + await accessToken(env.FIREBASE_SERVICE_ACCOUNT)};
+    const headers = {...jsonHeaders, Authorization: 'Bearer ' + await accessToken(env.FIREBASE_SERVICE_ACCOUNT, value => { stage = value; })};
     const projectApi = api + '/projects/' + project;
     stage = 'administrator lookup';
     const current = await fetch(projectApi + '/accounts:lookup', {method: 'POST', headers, body: JSON.stringify({localId: [user.localId]})});
@@ -73,6 +80,6 @@ export async function onRequestGet({request, env}) {
     return reply(200, {users: (page.users || []).map(u => ({name: u.email || u.localId, disabled: u.disabled === true})), cursor: page.nextPageToken || null});
   } catch {
     console.warn('Account directory request failed at stage:', stage);
-    return reply(503, {error: 'Firebase account information is unavailable.', stage: stage === 'sign-in verification' ? 'verification' : stage === 'server credential configuration' ? 'credentials' : stage === 'administrator lookup' ? 'role-check' : 'account-list'});
+    return reply(503, {error: 'Firebase account information is unavailable.', stage: stage === 'sign-in verification' ? 'verification' : stage.startsWith('credential-') ? stage : stage === 'server credential configuration' ? 'credentials' : stage === 'administrator lookup' ? 'role-check' : 'account-list'});
   }
 }
