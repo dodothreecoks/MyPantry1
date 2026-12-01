@@ -46,11 +46,29 @@ small {
 .account-status.is-disabled{color:#d9b5a7;border-color:#725045;background:#30221f}
 #status:empty{display:none}
 @media(max-width:360px){#accounts li{gap:8px;padding:10px 8px}.account-avatar{width:26px;height:26px}.account-email{font-size:13px}}
+
+[hidden]{display:none!important}
+.admin-header{position:relative;min-height:48px;padding:0 54px;display:flex;align-items:center;justify-content:center;margin:14px 0 24px}
+.admin-header h1{margin:0;font-size:28px}
+#menu{position:absolute;left:0;top:0;width:44px;height:44px;padding:0;font-size:23px;border-radius:8px}
+#shade{position:fixed;inset:0;background:#0009;z-index:9}
+#nav{position:fixed;z-index:10;top:0;left:0;bottom:0;width:min(250px,75vw);padding: max(20px,env(safe-area-inset-top)) 20px 20px;display:flex;flex-direction:column;gap:8px;background:#141414;border-right:1px solid #a47b31;box-shadow:10px 0 30px #000b;overflow:auto}
+#nav button{text-align:left;background:#222;color:#f5c542;border:1px solid #514323}
+#nav button[aria-current="page"]{background:linear-gradient(135deg,#fff0a3,#c18b22);color:#090909}
+#nav .nav-close{width:auto;align-self:flex-end;padding:8px 12px}
 </style>
 </head>
 <body>
-<h1>MyPantry</h1>
+<header class="admin-header"><button id="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">☰</button><h1>MyPantry</h1></header>
+<div id="shade" hidden></div>
+<nav id="nav" aria-label="Management navigation" hidden>
+<button type="button" class="nav-close" aria-label="Close navigation">✕</button>
+<button type="button" id="nav-home">Home</button>
+<button type="button" id="nav-users" aria-current="page">User Management</button>
+<button type="button" id="nav-analytics">Analytics</button>
+</nav>
 <small>ADMINISTRATION</small>
+<main id="users-view">
 <h2>User Management</h2>
 
 <div class="panel">
@@ -74,9 +92,41 @@ small {
   <ul id="accounts"></ul>
 </div>
 
+</main>
+<section id="analytics-view" hidden aria-labelledby="analytics-title">
+<h2 id="analytics-title">Analytics</h2>
+<div class="panel"><h3>Usage analytics</h3><p>Usage tracking is not connected yet. Visit counts, active time and session statistics will appear after analytics is configured.</p></div>
+</section>
 <button onclick="location.href='./index.html'">
   Return to MyPantry
 </button>
+<script>
+(() => {
+ const byId = id => document.getElementById(id);
+ const menu = byId('menu'), nav = byId('nav'), shade = byId('shade');
+ function setMenu(open, restoreFocus = true) {
+   nav.hidden = !open; shade.hidden = !open;
+   menu.setAttribute('aria-expanded', String(open));
+   if (open) nav.querySelector('button').focus();
+   else if (restoreFocus) menu.focus();
+ }
+ function show(view) {
+   const analytics = view === 'analytics';
+   byId('users-view').hidden = analytics;
+   byId('analytics-view').hidden = !analytics;
+   byId('nav-users').setAttribute('aria-current', analytics ? 'false' : 'page');
+   byId('nav-analytics').setAttribute('aria-current', analytics ? 'page' : 'false');
+   setMenu(false); window.scrollTo(0,0);
+ }
+ menu.addEventListener('click', () => setMenu(nav.hidden));
+ shade.addEventListener('click', () => setMenu(false));
+ nav.querySelector('.nav-close').addEventListener('click', () => setMenu(false));
+ byId('nav-home').addEventListener('click', () => location.href='./index.html');
+ byId('nav-users').addEventListener('click', () => show('users'));
+ byId('nav-analytics').addEventListener('click', () => show('analytics'));
+ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !nav.hidden) setMenu(false); });
+})();
+</script>
 <script type="module" src="./management.js?v=2"></script>
 </body>
 </html>
