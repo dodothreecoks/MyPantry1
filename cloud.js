@@ -16,9 +16,16 @@ managementButton.type = 'button';
 managementButton.id = 'managementMenuButton';
 managementButton.textContent = 'Management';
 managementButton.onclick = async () => {
-  if (await refreshRole(auth.currentUser, true) && window.canTestMealReminders()) {
-    location.href = './user-management.html';
-  }
+  const user = auth.currentUser;
+  if (!user || managementButton.disabled) return;
+  managementButton.disabled = true;
+  try {
+    const token = await user.getIdTokenResult(true);
+    if (auth.currentUser !== user || !isReminderAdmin(token)) throw Error('Administrator access required.');
+    location.assign('./user-management');
+  } catch (error) {
+    await window.mpAlert('Unable to open Management. ' + (error.message || 'Please sign in again.'));
+  } finally { managementButton.disabled = false; }
 };
 window.refreshAdminTools = () => {
   const allowed = window.canTestMealReminders();
