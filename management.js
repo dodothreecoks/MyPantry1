@@ -31,7 +31,7 @@ onAuthStateChanged(auth, async user => {
         let detail = '';
         if (response.status === 503) {
           const body = await response.json().catch(() => null);
-          const stages = {'verification':'Sign-in verification failed','credentials':'Server credential configuration failed','role-check':'Administrator lookup failed','account-list':'Account listing failed'};
+          const stages = {'verification':'Sign-in verification failed','credentials':'Server credential configuration failed','credential-missing':'Production secret is missing or empty (C01)','credential-json':'Secret is not valid JSON (C02)','credential-project':'Service account project does not match (C03)','credential-key':'Private key or service account fields could not be processed (C04)','credential-oauth':'Google OAuth credential exchange failed (C05)','role-check':'Administrator lookup failed','account-list':'Account listing failed'};
           detail = stages[body?.stage] ? ' — ' + stages[body.stage] : ' — Diagnostic stage unavailable';
         }
         throw Error((messages[response.status] || 'Could not load accounts.') + ' (HTTP ' + response.status + ')' + detail);
