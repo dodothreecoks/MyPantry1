@@ -44,7 +44,9 @@ function hasRole(claims, email) {
   return claims.admin === true || (claims.superAdmin === true && email === 'dodothreecoks@gmail.com');
 }
 
-export async function onRequestGet({request, env}) {
+export async function onRequest({request, env}) {
+  if (!['GET','POST'].includes(request.method)) return reply(405,{error:'Method not allowed'});
+  if (request.method === 'POST' && request.headers.get('Origin') !== new URL(request.url).origin) return reply(403,{error:'Origin denied'});
   const token = /^Bearer ([\w-]+\.[\w-]+\.[\w-]+)$/.exec(request.headers.get('Authorization') || '')?.[1];
   if (!token) return reply(401, {error: 'Sign in to MyPantry.'});
   let stage = 'sign-in verification';
@@ -68,16 +70,31 @@ export async function onRequestGet({request, env}) {
     const admin = (await current.json()).users?.[0];
     if (!admin || admin.disabled || !admin.emailVerified || Number(admin.validSince || 0) > claims.auth_time ||
         !hasRole(JSON.parse(admin.customAttributes || '{}'), admin.email)) return reply(403, {error: 'Administrator access required.'});
+    const ownerEmail = 'dodothreecoks@gmail.com';
+    const canDelete = admin.email === ownerEmail && claims.superAdmin === true && JSON.parse(admin.customAttributes || '{}').superAdmin === true;
+    if (request.method === 'POST') {
+      if (!canDelete) return reply(403,{error:'Super Admin required'});
+      const body = await request.json().catch(() => null);
+      if (body?.action !== 'delete' || typeof body.uid !== 'string' || !body.uid || body.uid.length > 128 || body.uid === admin.localId) return reply(400,{error:'Invalid or protected account'});
+      const targetResponse = await fetch(projectApi + '/accounts:lookup',{method:'POST',headers,body:JSON.stringify({localId:[body.uid]})});
+      if (!targetResponse.ok) return reply(503,{error:'Account lookup failed'});
+      const target = (await targetResponse.json()).users?.[0];
+      if (!target || target.localId !== body.uid) return reply(404,{error:'Account not found'});
+      if (target.email === ownerEmail || JSON.parse(target.customAttributes || '{}').superAdmin === true) return reply(403,{error:'Protected account'});
+      const removed = await fetch(projectApi + '/accounts:delete',{method:'POST',headers,body:JSON.stringify({localId:body.uid})});
+      if (!removed.ok) return reply(503,{error:'Account deletion failed'});
+      return reply(200,{ok:true});
+    }
     const url = new URL(projectApi + '/accounts:batchGet');
     url.searchParams.set('maxResults', '500');
-    url.searchParams.set('fields', 'users(localId,email,disabled),nextPageToken');
+    url.searchParams.set('fields', 'users(localId,email,disabled,customAttributes),nextPageToken');
     const cursor = new URL(request.url).searchParams.get('cursor');
     if (cursor) url.searchParams.set('nextPageToken', cursor);
     stage = 'account listing';
     const list = await fetch(url, {headers});
     if (!list.ok) throw Error('Account list unavailable');
     const page = await list.json();
-    return reply(200, {users: (page.users || []).map(u => ({name: u.email || u.localId, disabled: u.disabled === true})), cursor: page.nextPageToken || null});
+    return reply(200, {users: (page.users || []).map(u => ({name: u.email || u.localId, disabled: u.disabled === true, ...(canDelete && u.localId !== admin.localId && u.email !== ownerEmail && JSON.parse(u.customAttributes || '{}').superAdmin !== true ? {deleteUid:u.localId} : {})})), cursor: page.nextPageToken || null});
   } catch {
     console.warn('Account directory request failed at stage:', stage);
     return reply(503, {error: 'Firebase account information is unavailable.', stage: stage === 'sign-in verification' ? 'verification' : stage.startsWith('credential-') ? stage : stage === 'server credential configuration' ? 'credentials' : stage === 'administrator lookup' ? 'role-check' : 'account-list'});
