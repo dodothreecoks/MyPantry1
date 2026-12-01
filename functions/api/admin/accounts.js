@@ -1,0 +1,73 @@
+const project = 'mypantry-fa1d0';
+const api = 'https://identitytoolkit.googleapis.com/v1';
+const publicKey = 'AIzaSyDaZsx1dRehL_xbCdps74nSzqUOoIiUQlY';
+const oauth = 'https://oauth2.googleapis.com/token';
+const jsonHeaders = {'Content-Type': 'application/json'};
+
+function reply(status, body) {
+  return Response.json(body, {status, headers: {'Cache-Control': 'private, no-store', Vary: 'Authorization'}});
+}
+
+function base64url(bytes) {
+  return btoa(String.fromCharCode(...bytes)).replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
+}
+
+async function accessToken(secret) {
+  const account = JSON.parse(secret);
+  if (account.project_id !== project) throw Error('Project mismatch');
+  const pem = account.private_key.replace(/-----[^-]+-----|\s/g, '');
+  const key = await crypto.subtle.importKey('pkcs8', Uint8Array.from(atob(pem), c => c.charCodeAt(0)),
+    {name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256'}, false, ['sign']);
+  const now = Math.floor(Date.now() / 1000);
+  const claims = {iss: account.client_email, scope: 'https://www.googleapis.com/auth/identitytoolkit',
+    aud: oauth, iat: now, exp: now + 300};
+  const encoder = new TextEncoder();
+  const unsigned = [{alg: 'RS256', typ: 'JWT'}, claims].map(v => base64url(encoder.encode(JSON.stringify(v)))).join('.');
+  const signature = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, encoder.encode(unsigned));
+  const response = await fetch(oauth, {method: 'POST', body: new URLSearchParams({
+    grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: unsigned + '.' + base64url(new Uint8Array(signature))
+  })});
+  if (!response.ok) throw Error('Credential unavailable');
+  const {access_token} = await response.json();
+  if (!access_token) throw Error('Missing access token');
+  return access_token;
+}
+
+function hasRole(claims, email) {
+  return claims.admin === true || (claims.superAdmin === true && email === 'dodothreecoks@gmail.com');
+}
+
+export async function onRequestGet({request, env}) {
+  const token = /^Bearer ([\w-]+\.[\w-]+\.[\w-]+)$/.exec(request.headers.get('Authorization') || '')?.[1];
+  if (!token) return reply(401, {error: 'Sign in to MyPantry.'});
+  try {
+    const verified = await fetch(api + '/accounts:lookup?key=' + publicKey, {
+      method: 'POST', headers: jsonHeaders, body: JSON.stringify({idToken: token})
+    });
+    if (verified.status === 400 || verified.status === 401) return reply(401, {error: 'Sign in again.'});
+    if (!verified.ok) throw Error('Lookup unavailable');
+    const user = (await verified.json()).users?.[0];
+    const claims = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
+    if (!user || claims.aud !== project || claims.iss !== 'https://securetoken.google.com/' + project ||
+        claims.sub !== user.localId || claims.firebase?.tenant || user.disabled || !user.emailVerified ||
+        claims.email_verified !== true || !hasRole(claims, user.email)) return reply(403, {error: 'Administrator access required.'});
+    const headers = {...jsonHeaders, Authorization: 'Bearer ' + await accessToken(env.FIREBASE_SERVICE_ACCOUNT)};
+    const projectApi = api + '/projects/' + project;
+    const current = await fetch(projectApi + '/accounts:lookup', {method: 'POST', headers, body: JSON.stringify({localId: [user.localId]})});
+    if (!current.ok) throw Error('Role lookup unavailable');
+    const admin = (await current.json()).users?.[0];
+    if (!admin || admin.disabled || !admin.emailVerified || Number(admin.validSince || 0) > claims.auth_time ||
+        !hasRole(JSON.parse(admin.customAttributes || '{}'), admin.email)) return reply(403, {error: 'Administrator access required.'});
+    const url = new URL(projectApi + '/accounts:batchGet');
+    url.searchParams.set('maxResults', '500');
+    url.searchParams.set('fields', 'users(localId,email,disabled),nextPageToken');
+    const cursor = new URL(request.url).searchParams.get('cursor');
+    if (cursor) url.searchParams.set('nextPageToken', cursor);
+    const list = await fetch(url, {headers});
+    if (!list.ok) throw Error('Account list unavailable');
+    const page = await list.json();
+    return reply(200, {users: (page.users || []).map(u => ({name: u.email || u.localId, disabled: u.disabled === true})), cursor: page.nextPageToken || null});
+  } catch {
+    return reply(503, {error: 'Firebase account information is unavailable.'});
+  }
+}

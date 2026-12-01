@@ -1,17 +1,45 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {getAuth,onAuthStateChanged,onIdTokenChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,GoogleAuthProvider,signInWithPopup,signOut} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {getFirestore,doc,getDocFromServer,runTransaction} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
-const app=initializeApp({apiKey:'AIzaSyDaZsx1dRehL_xbCdps74nSzqUOoIiUQlY',authDomain:'mypantry-fa1d0.firebaseapp.com',projectId:'mypantry-fa1d0',storageBucket:'mypantry-fa1d0.firebasestorage.app',messagingSenderId:'824288316893',appId:'1:824288316893:web:5aa9a50c9fbeaaaebc7a34'});
+import {firebaseConfig} from './firebase-config.js';
+const app=initializeApp(firebaseConfig);
 const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);let uid=null,ready=false,busy=false,timer,rev=0,pending=false,epoch=0;
 const key=u=>'mypantry-account-'+u;
 function read(u){try{return JSON.parse(localStorage.getItem(key(u))||'null')}catch{return null}}
 function persist(){localStorage.setItem(key(uid),JSON.stringify({data:window.pantryState(),rev,pending}))}
 function status(t){$('cloudStatus').textContent=t}
-let reminderAdmin=false, roleEpoch=0;
+let adminUser = null, roleEpoch = 0;
 function isReminderAdmin(t){const c=t.claims;return c.email_verified===true && (c.admin===true || (c.superAdmin===true && c.email==='dodothreecoks@gmail.com'));}
-window.canTestMealReminders=()=>reminderAdmin && !!auth.currentUser;
-window.refreshAdminTools=()=>{const el=$('adminReminderTools');if(el)el.style.display=window.canTestMealReminders()?'':'none';};
-async function refreshRole(user,force=false){const e=++roleEpoch;reminderAdmin=false;window.refreshAdminTools();if(!user)return false;try{const t=await user.getIdTokenResult(force);if(e===roleEpoch && auth.currentUser===user){reminderAdmin=isReminderAdmin(t);window.refreshAdminTools();return reminderAdmin;}}catch{}return false;}
+window.canTestMealReminders = () => !!adminUser && adminUser === auth.currentUser;
+const managementButton = document.createElement('button');
+managementButton.type = 'button';
+managementButton.id = 'managementMenuButton';
+managementButton.textContent = 'Management';
+managementButton.onclick = async () => {
+  if (await refreshRole(auth.currentUser, true) && window.canTestMealReminders()) {
+    location.href = './user-management.html';
+  }
+};
+window.refreshAdminTools = () => {
+  const allowed = window.canTestMealReminders();
+  const tools = $('adminReminderTools');
+  if (tools) tools.style.display = allowed ? '' : 'none';
+  if (!allowed) managementButton.remove();
+  else if (!managementButton.isConnected) $('profileMenu').append(managementButton);
+};
+async function refreshRole(user, force = false) {
+  const epoch = ++roleEpoch;
+  adminUser = null;
+  window.refreshAdminTools();
+  if (!user) return false;
+  try {
+    const token = await user.getIdTokenResult(force);
+    if (epoch !== roleEpoch || auth.currentUser !== user || !isReminderAdmin(token)) return false;
+    adminUser = user;
+    window.refreshAdminTools();
+    return true;
+  } catch { return false; }
+}
 window.verifyReminderAdmin=()=>refreshRole(auth.currentUser,false);
 onIdTokenChanged(auth,user=>refreshRole(user));
 function show(){ $('accountGuest').hidden=!!uid; $('accountUser').hidden=!uid; $('accountEmail').textContent=auth.currentUser?.email||''; const user=auth.currentUser; if(user) user.getIdTokenResult().then(t=>{if(auth.currentUser===user && t.claims.superAdmin===true && t.claims.email_verified===true && t.claims.email==='dodothreecoks@gmail.com') $('accountEmail').textContent=user.email+' · Super Admin';}).catch(()=>{}); $('accountTitle').textContent=uid?'My account':'Welcome to My Pantry'; $('accountContinue').textContent=uid?'Continue to My Pantry':'Continue as guest'; }

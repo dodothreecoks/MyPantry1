@@ -1,0 +1,1 @@
+export const firebaseConfig = {apiKey:'AIzaSyDaZsx1dRehL_xbCdps74nSzqUOoIiUQlY',authDomain:'mypantry-fa1d0.firebaseapp.com',projectId:'mypantry-fa1d0',storageBucket:'mypantry-fa1d0.firebasestorage.app',messagingSenderId:'824288316893',appId:'1:824288316893:web:5aa9a50c9fbeaaaebc7a34'};

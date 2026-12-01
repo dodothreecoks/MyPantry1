@@ -1,5 +1,5 @@
-const C='mypantry-v111-navigation-382';
-const A=['./','./cloud.js?v=110','./shared.js?v=107','./notifications.js?v=56','./manifest.webmanifest','./icon-192.png','./icon-512.png','./recipe-sources.json'];
+const C='mypantry-v111-management-384';
+const A=['./','./cloud.js?v=111','./firebase-config.js','./shared.js?v=107','./notifications.js?v=56','./manifest.webmanifest','./icon-192.png','./icon-512.png','./recipe-sources.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mypantry-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;const root=new URL('./',self.location.href);if(!u.href.startsWith(root.href))return;if(e.request.mode==='navigate'){if(u.pathname!==root.pathname&&u.pathname!==new URL('index.html',root).pathname&&u.pathname!==new URL('index',root).pathname)return;e.respondWith(fetch(e.request).catch(async()=>{const r=await (await caches.open(C)).match('./');return r&&!r.redirected?r:Response.error();}));return;}if(A.some(a=>new URL(a,root).href===u.href)){e.respondWith(caches.open(C).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));}});

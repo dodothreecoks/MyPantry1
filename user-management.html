@@ -48,27 +48,28 @@ small {
 
 <div class="panel">
   <h3>Total Accounts</h3>
-  <h1>—</h1>
+  <h1 id="total">—</h1>
 </div>
 
 <div class="panel">
   <h3>Active Accounts</h3>
-  <h1>—</h1>
+  <h1 id="active">—</h1>
 </div>
 
 <div class="panel">
   <h3>Disabled Accounts</h3>
-  <h1>—</h1>
+  <h1 id="disabled">—</h1>
 </div>
 
 <div class="panel">
   <h3>Registered Users</h3>
-  <p>Secure account connection pending.</p>
-  <p>No private user information is available on this page.</p>
+  <p id="status" role="status">Checking administrator access…</p>
+  <ul id="accounts"></ul>
 </div>
 
 <button onclick="location.href='./index.html'">
   Return to MyPantry
 </button>
+<script type="module" src="./management.js"></script>
 </body>
 </html>

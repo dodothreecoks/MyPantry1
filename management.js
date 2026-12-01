@@ -1,0 +1,48 @@
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import {getAuth, onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import {firebaseConfig} from './firebase-config.js';
+
+const auth = getAuth(initializeApp(firebaseConfig));
+const field = id => document.getElementById(id);
+let generation = 0;
+function clearAccounts() {
+  generation++;
+  field('accounts').replaceChildren();
+  for (const id of ['total', 'active', 'disabled']) field(id).textContent = '—';
+}
+window.addEventListener('pagehide', clearAccounts);
+window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
+onAuthStateChanged(auth, async user => {
+  clearAccounts();
+  const version = generation;
+  field('status').textContent = user ? 'Loading accounts…' : 'Sign in to MyPantry with an administrator account.';
+  if (!user) return;
+  try {
+    const token = await user.getIdToken(true);
+    const users = [];
+    let cursor;
+    do {
+      if (version !== generation) return;
+      const url = new URL('./api/admin/accounts', location.href);
+      if (cursor) url.searchParams.set('cursor', cursor);
+      const response = await fetch(url, {cache: 'no-store', headers: {Authorization: 'Bearer ' + token}});
+      if (!response.ok) throw Error(response.status === 403 ? 'Administrator access required.' : 'Could not load accounts. Sign in again or try later.');
+      const page = await response.json();
+      users.push(...page.users);
+      cursor = page.cursor;
+    } while (cursor);
+    if (version !== generation) return;
+    const disabled = users.filter(user => user.disabled).length;
+    field('total').textContent = users.length;
+    field('disabled').textContent = disabled;
+    field('active').textContent = users.length - disabled;
+    for (const user of users) {
+      const row = document.createElement('li');
+      row.textContent = user.name + (user.disabled ? ' · Disabled' : ' · Active');
+      field('accounts').append(row);
+    }
+    field('status').textContent = users.length ? '' : 'No registered accounts.';
+  } catch (error) {
+    if (version === generation) field('status').textContent = error.message;
+  }
+});
