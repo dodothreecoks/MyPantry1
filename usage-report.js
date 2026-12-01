@@ -35,5 +35,6 @@ async function refresh(){
 $('usage-refresh').addEventListener('click',refresh);
 $('usage-range').addEventListener('change',refresh);
 $('nav-analytics').addEventListener('click',refresh);
-onIdTokenChanged(auth,()=>{if(!auth.currentUser)clear()});
+let lastUser=auth.currentUser;
+onIdTokenChanged(auth,u=>{if(u!==lastUser){lastUser=u;clear()} if(u)u.getIdTokenResult().then(t=>{if(auth.currentUser===u && !(t.claims.email_verified===true&&(t.claims.admin===true||(t.claims.superAdmin===true&&t.claims.email==='dodothreecoks@gmail.com'))))clear()}).catch(clear)});
 window.addEventListener('pagehide',clear);
