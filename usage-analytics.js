@@ -25,11 +25,12 @@ window.addEventListener('focus',()=>{lastTick=performance.now();lastInput=lastTi
 window.addEventListener('blur',()=>{lastTick=performance.now()});
 async function tick(){
  const now=performance.now(), elapsed=Math.min(5,Math.max(0,(now-lastTick)/1000));lastTick=now;
- if(!opted()||!visible()||now-lastInput>300000){if(session&&now-session.lastActive>1800000)reset();return}
+ if(!opted()||!visible()||now-lastInput>300000){if(session&&now-session.lastActive>1800000)session=null;return}
  if(!session||now-session.lastActive>1800000||session.day!==new Date().toISOString().slice(0,10)){session={id:crypto.randomUUID(),day:new Date().toISOString().slice(0,10),seconds:0,sent:-1,lastActive:now}}
  const s=session,u=user;s.lastActive=now;s.seconds+=elapsed;
  const seconds=Math.floor(s.seconds);
  if(busy|| (s.sent>=0&&seconds-s.sent<60))return;
+ if((s.sent<0&&seconds>60)||(s.sent>=0&&seconds-s.sent>300)){session=null;return;}
  busy=true;
  try{await setDoc(doc(db,'usageSessions',u.uid+'_'+s.id),{uid:u.uid,day:s.day,activeSeconds:seconds,lastActive:serverTimestamp()});s.sent=seconds}catch(e){console.warn('Usage analytics unavailable',e.code)}finally{busy=false}
 }
