@@ -40,6 +40,7 @@ function hasRole(claims, email) {
 export async function onRequestGet({request, env}) {
   const token = /^Bearer ([\w-]+\.[\w-]+\.[\w-]+)$/.exec(request.headers.get('Authorization') || '')?.[1];
   if (!token) return reply(401, {error: 'Sign in to MyPantry.'});
+  let stage = 'sign-in verification';
   try {
     const verified = await fetch(api + '/accounts:lookup?key=' + publicKey, {
       method: 'POST', headers: jsonHeaders, body: JSON.stringify({idToken: token})
@@ -51,8 +52,10 @@ export async function onRequestGet({request, env}) {
     if (!user || claims.aud !== project || claims.iss !== 'https://securetoken.google.com/' + project ||
         claims.sub !== user.localId || claims.firebase?.tenant || user.disabled || !user.emailVerified ||
         claims.email_verified !== true || !hasRole(claims, user.email)) return reply(403, {error: 'Administrator access required.'});
+    stage = 'server credential configuration';
     const headers = {...jsonHeaders, Authorization: 'Bearer ' + await accessToken(env.FIREBASE_SERVICE_ACCOUNT)};
     const projectApi = api + '/projects/' + project;
+    stage = 'administrator lookup';
     const current = await fetch(projectApi + '/accounts:lookup', {method: 'POST', headers, body: JSON.stringify({localId: [user.localId]})});
     if (!current.ok) throw Error('Role lookup unavailable');
     const admin = (await current.json()).users?.[0];
@@ -63,11 +66,13 @@ export async function onRequestGet({request, env}) {
     url.searchParams.set('fields', 'users(localId,email,disabled),nextPageToken');
     const cursor = new URL(request.url).searchParams.get('cursor');
     if (cursor) url.searchParams.set('nextPageToken', cursor);
+    stage = 'account listing';
     const list = await fetch(url, {headers});
     if (!list.ok) throw Error('Account list unavailable');
     const page = await list.json();
     return reply(200, {users: (page.users || []).map(u => ({name: u.email || u.localId, disabled: u.disabled === true})), cursor: page.nextPageToken || null});
   } catch {
+    console.warn('Account directory request failed at stage:', stage);
     return reply(503, {error: 'Firebase account information is unavailable.'});
   }
 }
