@@ -26,7 +26,10 @@ onAuthStateChanged(auth, async user => {
       const url = new URL('./api/admin/accounts', location.href);
       if (cursor) url.searchParams.set('cursor', cursor);
       const response = await fetch(url, {cache: 'no-store', headers: {Authorization: 'Bearer ' + token}});
-      if (!response.ok) throw Error(response.status === 403 ? 'Administrator access required.' : 'Could not load accounts. Sign in again or try later.');
+      if (!response.ok) {
+        const messages = {401:'Your sign-in could not be verified. Sign in again.',403:'Administrator access required.',404:'Account management endpoint not found.',503:'Firebase account service unavailable. Check server configuration.'};
+        throw Error((messages[response.status] || 'Could not load accounts.') + ' (HTTP ' + response.status + ')');
+      }
       const page = await response.json();
       users.push(...page.users);
       cursor = page.cursor;
