@@ -16,6 +16,80 @@ service cloud.firestore {
   function owner(id) { return signed() && active(id) && get(coll(id)).data.owner == request.auth.uid; }
   function validCode(k) { return k is string && k.matches('^[A-HJ-NP-Z2-9]{12}$'); }
   function invite(k) { return /databases/$(database)/documents/sharedInvites/$(k); }
+  match /usageSessions/{id} {
+   allow read: if signed() && request.auth.token.get('email_verified', false) == true && request.auth.token.get('admin', false) == true;
+   function validUsage() {
+    let d = request.resource.data;
+    return signed() && d.keys().hasOnly(['uid','day','activeSeconds','lastActive'])
+      && d.uid == request.auth.uid && id.matches('^' + request.auth.uid + '_[a-f0-9-]{36}
+   allow read, write: if self(uid);
+   match /sharedRefs/{id} {
+    allow read, delete: if self(uid);
+    allow create, update: if self(uid) && request.resource.data.keys().hasOnly(['id']) && request.resource.data.id == id && existsAfter(/databases/$(database)/documents/sharedCollections/$(id)/members/$(uid));
+   }
+  }
+  match /sharedCollections/{id} {
+   allow get: if member(id);
+   allow create: if signed() && request.resource.data.keys().hasOnly(['name','owner','inviteCode']) && request.resource.data.owner == request.auth.uid && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80 && validCode(request.resource.data.inviteCode);
+   allow update: if owner(id) && ((request.resource.data.diff(resource.data).affectedKeys().hasOnly(['inviteCode']) && validCode(request.resource.data.inviteCode)) || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['deleted']) && request.resource.data.deleted == true && !existsAfter(invite(resource.data.inviteCode))));
+   match /members/{uid} {
+    allow get: if self(uid) || member(id);
+    allow list: if member(id);
+    allow create: if self(uid) && request.resource.data.keys().hasOnly(['name','code']) && request.resource.data.name is string && request.resource.data.name.size() <= 80 && (getAfter(coll(id)).data.get('deleted', false) == false && (getAfter(coll(id)).data.owner == uid || (validCode(request.resource.data.code) && get(invite(request.resource.data.code)).data.id == id && get(coll(id)).data.inviteCode == request.resource.data.code && !existsAfter(invite(request.resource.data.code)))));
+    allow delete: if (self(uid) || owner(id)) && get(coll(id)).data.owner != uid;
+   }
+   match /recipes/{recipe} {
+    allow read, delete: if member(id);
+    allow create, update: if member(id) && request.resource.data.keys().hasOnly(['title']) && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 200;
+   }
+  }
+  match /sharedInvites/{k} {
+   allow get: if signed();
+   allow create: if signed() && validCode(k) && request.resource.data.keys().hasOnly(['id']) && request.resource.data.id is string && getAfter(coll(request.resource.data.id)).data.get('deleted', false) == false && getAfter(coll(request.resource.data.id)).data.owner == request.auth.uid && getAfter(coll(request.resource.data.id)).data.inviteCode == k;
+   allow delete: if owner(resource.data.id) || (signed() && validCode(k) && get(coll(resource.data.id)).data.inviteCode == k && active(resource.data.id) && !member(resource.data.id) && getAfter(/databases/$(database)/documents/sharedCollections/$(resource.data.id)/members/$(request.auth.uid)).data.code == k);
+  }
+ }
+}
+)
+      && d.day is string && d.day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}
+   allow read, write: if self(uid);
+   match /sharedRefs/{id} {
+    allow read, delete: if self(uid);
+    allow create, update: if self(uid) && request.resource.data.keys().hasOnly(['id']) && request.resource.data.id == id && existsAfter(/databases/$(database)/documents/sharedCollections/$(id)/members/$(uid));
+   }
+  }
+  match /sharedCollections/{id} {
+   allow get: if member(id);
+   allow create: if signed() && request.resource.data.keys().hasOnly(['name','owner','inviteCode']) && request.resource.data.owner == request.auth.uid && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80 && validCode(request.resource.data.inviteCode);
+   allow update: if owner(id) && ((request.resource.data.diff(resource.data).affectedKeys().hasOnly(['inviteCode']) && validCode(request.resource.data.inviteCode)) || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['deleted']) && request.resource.data.deleted == true && !existsAfter(invite(resource.data.inviteCode))));
+   match /members/{uid} {
+    allow get: if self(uid) || member(id);
+    allow list: if member(id);
+    allow create: if self(uid) && request.resource.data.keys().hasOnly(['name','code']) && request.resource.data.name is string && request.resource.data.name.size() <= 80 && (getAfter(coll(id)).data.get('deleted', false) == false && (getAfter(coll(id)).data.owner == uid || (validCode(request.resource.data.code) && get(invite(request.resource.data.code)).data.id == id && get(coll(id)).data.inviteCode == request.resource.data.code && !existsAfter(invite(request.resource.data.code)))));
+    allow delete: if (self(uid) || owner(id)) && get(coll(id)).data.owner != uid;
+   }
+   match /recipes/{recipe} {
+    allow read, delete: if member(id);
+    allow create, update: if member(id) && request.resource.data.keys().hasOnly(['title']) && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 200;
+   }
+  }
+  match /sharedInvites/{k} {
+   allow get: if signed();
+   allow create: if signed() && validCode(k) && request.resource.data.keys().hasOnly(['id']) && request.resource.data.id is string && getAfter(coll(request.resource.data.id)).data.get('deleted', false) == false && getAfter(coll(request.resource.data.id)).data.owner == request.auth.uid && getAfter(coll(request.resource.data.id)).data.inviteCode == k;
+   allow delete: if owner(resource.data.id) || (signed() && validCode(k) && get(coll(resource.data.id)).data.inviteCode == k && active(resource.data.id) && !member(resource.data.id) && getAfter(/databases/$(database)/documents/sharedCollections/$(resource.data.id)/members/$(request.auth.uid)).data.code == k);
+  }
+ }
+}
+)
+      && d.activeSeconds is int && d.activeSeconds >= 0 && d.activeSeconds <= 86400
+      && d.lastActive == request.time;
+   }
+   allow create: if validUsage() && request.resource.data.activeSeconds <= 60;
+   allow update: if validUsage() && resource.data.uid == request.auth.uid
+     && request.resource.data.day == resource.data.day
+     && request.resource.data.activeSeconds >= resource.data.activeSeconds
+     && request.resource.data.activeSeconds <= resource.data.activeSeconds + 300;
+  }
   match /users/{uid} {
    allow read, write: if self(uid);
    match /sharedRefs/{id} {
