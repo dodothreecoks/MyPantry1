@@ -47,7 +47,18 @@ onAuthStateChanged(auth, async user => {
     field('active').textContent = users.length - disabled;
     for (const user of users) {
       const row = document.createElement('li');
-      row.textContent = user.name + (user.disabled ? ' · Disabled' : ' · Active');
+      const name = String(user.name || 'Unnamed account');
+      const avatar = document.createElement('span');
+      avatar.className = 'account-avatar';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.textContent = name.charAt(0).toUpperCase();
+      const email = document.createElement('span');
+      email.className = 'account-email';
+      email.textContent = name;
+      const state = document.createElement('span');
+      state.className = 'account-status' + (user.disabled ? ' is-disabled' : '');
+      state.textContent = user.disabled ? 'Disabled' : 'Active';
+      row.append(avatar, email, state);
       field('accounts').append(row);
     }
     field('status').textContent = users.length ? '' : 'No registered accounts.';
