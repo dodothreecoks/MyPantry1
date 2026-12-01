@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no,email=no,address=no"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MyPantry | User Management</title>
 <style>
 * { box-sizing: border-box; }
@@ -39,6 +39,14 @@ p {
 small {
   color: #aaa;
 }
+#accounts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#accounts li{display:flex;align-items:center;gap:12px;background:#1b1a17;border:1px solid #514323;border-radius:8px;padding:14px 12px;min-width:0}
+.account-avatar{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#2b2517;color:#f5d16b;border:1px solid #80652d;font-weight:700}
+.account-email{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px;line-height:1.4;color:#f5e9c9}
+.account-status{flex:none;font-size:11px;font-weight:700;border:1px solid #48634b;color:#b4d6ae;border-radius:20px;padding:5px 8px;background:#202b20}
+.account-status.is-disabled{color:#d9b5a7;border-color:#725045;background:#30221f}
+#status:empty{display:none}
+@media(max-width:360px){#accounts li{gap:8px;padding:10px 8px}.account-avatar{width:26px;height:26px}.account-email{font-size:13px}}
 </style>
 </head>
 <body>
@@ -70,6 +78,6 @@ small {
 <button onclick="location.href='./index.html'">
   Return to MyPantry
 </button>
-<script type="module" src="./management.js"></script>
+<script type="module" src="./management.js?v=2"></script>
 </body>
 </html>
