@@ -46,6 +46,14 @@ small {
 .account-status.is-disabled{color:#d9b5a7;border-color:#725045;background:#30221f}
 #status:empty{display:none}
 @media(max-width:360px){#accounts li{gap:8px;padding:10px 8px}.account-avatar{width:26px;height:26px}.account-email{font-size:13px}}
+
+#accounts li.swipe-row{position:relative;display:block;overflow:hidden;padding:0;background:#b92332}
+.swipe-face{position:relative;display:flex;align-items:center;gap:10px;padding:14px 12px;background:#1b1a17;touch-action:pan-y;transition:transform .22s ease;min-width:0}
+.swipe-row .swipe-preview{position:absolute;top:0;right:0;bottom:0;width:88px;border-radius:0;background:#b92332;color:white;padding:8px;font-size:13px}
+.swipe-row .swipe-toggle{width:auto;padding:6px;background:none;color:#e8c568;font-size:20px;flex:none}
+#preview-dialog{background:#151515;color:#f5d16b;border:1px solid #b88626;border-radius:14px;padding:22px;max-width:min(360px,90vw)}
+#preview-dialog::backdrop{background:#000b}
+@media(prefers-reduced-motion:reduce){.swipe-face{transition:none}}
 </style>
 </head>
 <body>
@@ -71,12 +79,18 @@ small {
 <div class="panel">
   <h3>Registered Users</h3>
   <p id="status" role="status">Checking administrator access…</p>
+  <p><small>Read-only preview: swipe eligible cards left to reveal Preview. No accounts can be changed here.</small></p>
   <ul id="accounts"></ul>
 </div>
 
 <button onclick="location.href='./index.html'">
   Return to MyPantry
 </button>
-<script type="module" src="./management.js?v=2"></script>
+<dialog id="preview-dialog" aria-labelledby="preview-title">
+<h3 id="preview-title">Account action preview</h3>
+<p>This is a read-only interface preview. No account changes or deletion are available.</p>
+<form method="dialog"><button>Close</button></form>
+</dialog>
+<script type="module" src="./management.js?v=swipe-preview-1"></script>
 </body>
 </html>
