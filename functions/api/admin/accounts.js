@@ -73,6 +73,6 @@ export async function onRequestGet({request, env}) {
     return reply(200, {users: (page.users || []).map(u => ({name: u.email || u.localId, disabled: u.disabled === true})), cursor: page.nextPageToken || null});
   } catch {
     console.warn('Account directory request failed at stage:', stage);
-    return reply(503, {error: 'Firebase account information is unavailable.'});
+    return reply(503, {error: 'Firebase account information is unavailable.', stage: stage === 'sign-in verification' ? 'verification' : stage === 'server credential configuration' ? 'credentials' : stage === 'administrator lookup' ? 'role-check' : 'account-list'});
   }
 }
