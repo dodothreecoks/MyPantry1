@@ -23,12 +23,18 @@ onAuthStateChanged(auth, async user => {
     let cursor;
     do {
       if (version !== generation) return;
-      const url = new URL('./api/admin/accounts', location.href);
+      const url = new URL('/api/admin/accounts', location.origin);
       if (cursor) url.searchParams.set('cursor', cursor);
       const response = await fetch(url, {cache: 'no-store', headers: {Authorization: 'Bearer ' + token}});
       if (!response.ok) {
         const messages = {401:'Your sign-in could not be verified. Sign in again.',403:'Administrator access required.',404:'Account management endpoint not found.',503:'Firebase account service unavailable. Check server configuration.'};
-        throw Error((messages[response.status] || 'Could not load accounts.') + ' (HTTP ' + response.status + ')');
+        let detail = '';
+        if (response.status === 503) {
+          const body = await response.json().catch(() => null);
+          const stages = {'verification':'Sign-in verification failed','credentials':'Server credential configuration failed','role-check':'Administrator lookup failed','account-list':'Account listing failed'};
+          detail = stages[body?.stage] ? ' — ' + stages[body.stage] : ' — Diagnostic stage unavailable';
+        }
+        throw Error((messages[response.status] || 'Could not load accounts.') + ' (HTTP ' + response.status + ')' + detail);
       }
       const page = await response.json();
       users.push(...page.users);
