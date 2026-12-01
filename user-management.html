@@ -56,7 +56,7 @@ small {
 #nav button{text-align:left;background:#222;color:#f5c542;border:1px solid #514323}
 #nav button[aria-current="page"]{background:linear-gradient(135deg,#fff0a3,#c18b22);color:#090909}
 #nav .nav-close{width:auto;align-self:flex-end;padding:8px 12px}
-</style>
+ .usage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.usage-grid .panel{padding:14px;margin:0}.usage-grid strong{display:block;font-size:24px;margin-top:8px}#usage-range{background:#171717;color:#f5d16b;border:1px solid #80652d;padding:10px;margin-bottom:12px;width:100%}#usage-rows{padding-left:18px;overflow-wrap:anywhere}#usage-rows li{margin:12px 0;color:#ddd}</style>
 </head>
 <body>
 <header class="admin-header"><button id="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">☰</button><h1>MyPantry</h1></header>
@@ -95,7 +95,9 @@ small {
 </main>
 <section id="analytics-view" hidden aria-labelledby="analytics-title">
 <h2 id="analytics-title">Analytics</h2>
-<div class="panel"><h3>Usage analytics</h3><p>Usage tracking is not connected yet. Visit counts, active time and session statistics will appear after analytics is configured.</p></div>
+<label for="usage-range">Date range (UTC)</label><select id="usage-range"><option value="1">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option></select>
+<div class="usage-grid"><div class="panel">Visits<strong id="usage-visits">—</strong></div><div class="panel">Active users<strong id="usage-users">—</strong></div><div class="panel">Total active time<strong id="usage-time">—</strong></div><div class="panel">Average session<strong id="usage-average">—</strong></div><div class="panel">Recently active<strong id="usage-recent">—</strong></div></div>
+<p id="usage-status" role="status">Select Analytics to load statistics.</p><button id="usage-refresh" type="button">Refresh analytics</button><div class="panel" style="margin-top:15px"><h3>Individual activity</h3><ul id="usage-rows"></ul></div>
 </section>
 <button onclick="location.href='./index.html'">
   Return to MyPantry
@@ -128,5 +130,6 @@ small {
 })();
 </script>
 <script type="module" src="./management.js?v=2"></script>
+<script type="module" src="./usage-report.js?v=1"></script>
 </body>
 </html>
