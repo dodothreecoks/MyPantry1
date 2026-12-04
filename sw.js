@@ -1,4 +1,4 @@
-const C='mypantry-v113-branding-384';
+const C='mypantry-v113-branding-384-blend';
 const A=['./','./cloud.js?v=112','./firebase-config.js','./shared.js?v=107','./notifications.js?v=56','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon.png','./mypantry-logo.png','./recipe-sources.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mypantry-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
